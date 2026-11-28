@@ -6,10 +6,9 @@ class UserRegister(BaseModel):
     username : str = Field(min_length=5, max_length=50)
     email : EmailStr = Field(min_length=5, max_length=50)
     password : str = Field(min_length=8, max_length=128)
-    confirm_password : str = Field(min_length=8, max_length=128)
 
 class UserLogin(BaseModel):
-    username : str = Field(min_length=5, max_length=50)
+    email : EmailStr = Field(min_length=5, max_length=50)
     password : str = Field(min_length=8, max_length=128)
 
 class UserResponse(BaseModel):
