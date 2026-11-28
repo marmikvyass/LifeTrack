@@ -1,0 +1,26 @@
+
+services:
+  db:
+    image: postgres:17
+    container_name: lifetrack-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: lifetrack_db
+      POSTGRES_USER: lifetrack_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - lifetrack_postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lifetrack_user -d lifetrack_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  lifetrack_postgres_data:
