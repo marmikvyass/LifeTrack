@@ -32,7 +32,10 @@ class AuthService:
 
         try:
             user = UserRepository.register(db, user_data)
+            db.commit()
+            db.refresh(user)
             return user
+
         except IntegrityError:
             db.rollback()
             raise UserAlreadyExist(

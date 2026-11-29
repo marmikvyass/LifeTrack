@@ -21,18 +21,17 @@ class UserRepository:
 
     @staticmethod
     def get_by_id(db : Session, user_id: UUID) -> User | None:
-        fetch_user_by_id = db.query(User).where(User.id == user_id)
+        fetch_user_by_id = select(User).where(User.id == user_id)
         return db.scalar(fetch_user_by_id)
     @staticmethod
     def register(db: Session, user_data : UserRegister) -> User:
         user = User(
             email = str(user_data.email).lower(),
-            username = user_data.username,
+            username = user_data.username.strip(),
             password = hash_password(user_data.password)
         )
 
         db.add(user)
-        db.commit()
-        db.refresh(user)
+        db.flush()
 
         return user
